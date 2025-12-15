@@ -1,0 +1,52 @@
+.terminal-card {
+  background: rgba(0, 20, 0, 0.6);
+  border: 1px solid var(--terminal-dim);
+  padding: 20px;
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.terminal-card:hover {
+  background: rgba(0, 40, 0, 0.8);
+  border-color: var(--terminal-green);
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--terminal-dim);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.card-id { color: var(--terminal-dim); font-size: 0.8rem; }
+.card-cat { color: var(--tech-cyan); font-size: 0.7rem; letter-spacing: 1px; }
+
+.card-title {
+  font-family: var(--font-header);
+  font-size: 1.4rem;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 0 5px var(--terminal-green);
+}
+
+/* Декоративный уголок */
+.corner-decor {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 0 0 20px 20px;
+  border-color: transparent transparent var(--terminal-green) transparent;
+  opacity: 0.5;
+}
+
+.terminal-card:hover .corner-decor { opacity: 1; }

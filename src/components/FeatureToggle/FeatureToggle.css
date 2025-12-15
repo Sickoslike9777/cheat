@@ -1,0 +1,70 @@
+.toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #222;
+}
+
+.label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.switch {
+  width: 50px;
+  height: 24px;
+  background: var(--accent-off);
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%); /* Скошенный угол */
+}
+
+.switch.active {
+  background: var(--accent-on);
+  box-shadow: var(--glow);
+}
+
+.indicator {
+  width: 20px;
+  height: 100%;
+  background: #000;
+  position: absolute;
+  left: 0;
+  transition: 0.3s;
+}
+
+.switch.active .indicator {
+  left: 30px;
+}
+.toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  /* Делаем фон элементов более прозрачным и темным */
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid #333;
+  /* Киберпанк-стиль: скошенные углы */
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 97% 100%, 0 100%);
+  transition: border-color 0.3s;
+}
+
+/* Подсветка рамки при наведении */
+.toggle-container:hover {
+    border-color: #555;
+}
+
+.label {
+  font-family: var(--font-body); /* Используем новый шрифт */
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+/* .switch и .indicator остаются без изменений, они подтянут цвета из index.css */

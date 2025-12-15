@@ -1,0 +1,88 @@
+/* Контейнер всей панели */
+.settings-container {
+  width: 100%;
+  max-width: 500px; /* Ограничиваем ширину для эстетики */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Отступ между строками */
+}
+
+/* Строка с одной настройкой */
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  
+  /* Эффект стекла */
+  background: rgba(20, 20, 25, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+/* Эффект при наведении на строку */
+.setting-row:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(30, 30, 35, 0.7);
+}
+
+/* Активное состояние строки (подсветка рамки) */
+.setting-row.active {
+  border-color: var(--neon-green);
+  box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.05);
+}
+
+/* Текст настройки */
+.setting-label {
+  font-family: 'Orbitron', sans-serif; /* Наш агрессивный шрифт */
+  font-size: 1.2rem;
+  color: #888;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+/* Текст светится, когда включено */
+.setting-row.active .setting-label {
+  color: #fff;
+  text-shadow: 0 0 10px var(--neon-green);
+}
+
+/* --- ТУМБЛЕР (Visual Switcher) --- */
+.toggle-switch {
+  position: relative;
+  width: 60px;
+  height: 32px;
+  background: #333; /* Серый (Выкл) */
+  border-radius: 30px;
+  transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Кружок внутри */
+.toggle-circle {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Эффект пружины */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Состояние ВКЛЮЧЕНО */
+.toggle-switch.on {
+  background: var(--neon-green); /* Ярко-зеленый */
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.toggle-switch.on .toggle-circle {
+  transform: translateX(28px); /* Сдвиг вправо */
+  background: #fff;
+}

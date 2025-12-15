@@ -1,0 +1,54 @@
+.inject-wrapper {
+  margin-top: 40px;
+  width: 100%;
+}
+
+.btn-main {
+  width: 100%;
+  padding: 22px;
+  font-family: var(--font-header);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  
+  color: var(--neon-green);
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 255, 65, 0.05) 50%, transparent 100%);
+  border: 2px solid var(--neon-green);
+  border-left: none;
+  border-right: none;
+  
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-main:hover:not(:disabled) {
+  background: rgba(0, 255, 65, 0.1);
+  letter-spacing: 8px;
+  text-shadow: 0 0 15px var(--neon-green);
+  box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+}
+
+.btn-main:disabled {
+  border-color: #333;
+  color: #444;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.btn-success {
+    background: var(--neon-green) !important;
+    color: #000 !important;
+    border-color: var(--neon-green) !important;
+}
+
+.status-log {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+  font-family: 'Courier New', monospace;
+  min-height: 20px;
+}
+.status-log.success { color: var(--neon-green); }
